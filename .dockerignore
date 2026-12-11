@@ -1,0 +1,6 @@
+node_modules
+site
+.git
+__pycache__/
+*.py[cod]
+.pytest_cache/

@@ -1,0 +1,44 @@
+LuauForge v1.5.3
+================
+
+Anti-Tamper-by-default REST profile
+-----------------------------------
+- Changed the Roblox REST default from `MaximumLuauNoAT` to `MaximumLuau`.
+- Changed the standalone `api/obfuscate.lua` default to `MaximumLuau`.
+- The default profile keeps the AST basic-block VM and the three Lua bootstrap integrity checks, and adds the supplied Roblox Path2D behavioral AntiTamper profile plus Roblox API-reference hook checks.
+- The Path2D/scheduler probe runs at bootstrap; API-reference checks repeat every 256 VM dispatches and the full Path2D probe repeats every 4096 dispatches. Failed checks poison the VM payload state and abort the VM container. The bytecode hash seal is conditional on the jump-table payload form.
+- Kept `MaximumLuauNoAT` as an explicit opt-out for compatibility and local performance testing. It is never selected implicitly.
+- Kept `MaximumLuauRealtime` as the low-dispatch-overhead AT profile for callback-heavy code; it does not use VM dispatch and is therefore less virtualized.
+
+REST / Render compatibility
+---------------------------
+- Kept `/health`, `/ready`, `/api/v1/version`, `/api/version`, `/api/v1/capabilities`, `/api/v1/obfuscate`, and `/api/obfuscate`.
+- Kept the POST request fields, response output field, `PORT` environment variable, Docker runtime and Render service definition.
+- Updated health/version metadata and added `defaultPreset` capability metadata.
+- REST obfuscation results now report whether AT is enabled, the selected AT profile, and VM integrity-seal status.
+
+Performance and security boundary
+---------------------------------
+- No full Path2D probe runs on each callback or each VM handler. Quick API-reference checks run every 256 VM dispatches; full Path2D rechecks run every 4096 dispatches.
+- The realtime profile remains available when avoiding VM dispatch is more important than maximum virtualization.
+- AT is heuristic client-side tamper detection. It cannot make client-side code extraction or instrumentation impossible.
+
+Validation
+----------
+- Added static default-profile verification, an HTTP routing smoke test, and a real Lua 5.1 standalone-runner smoke test that checks the default AT marker and generated-output syntax.
+- The Dockerfile continues to run parser, generated-code syntax, VM, Roblox mock, large-program fallback, and string decoder regressions.
+- A real Render deployment, Roblox Studio run and target-device frame-time benchmark are not claimed by this archive.
+
+
+Roblox Path2D Anti-Tamper integration
+-------------------------------------
+- Added `src/prometheus/backend/roblox_at.lua`, which embeds randomized Path2D profiles derived from the supplied AntiTamper samples and emits Roblox-compatible runtime source.
+- Added one-time scheduler cancellation validation and reference checks for Roblox/Lua APIs used by the AT probe.
+- Connected failed AT checks to VM payload-state poisoning (`__LF_AT_POISON_...`) and dispatch abort.
+- Kept the original AST VM, API routes, Docker service entrypoint, `PORT`, and Render Docker configuration intact.
+- Added a Docker build guard for the new AT module and a static verifier; the generated-output Lua 5.1 smoke test also checks for Path2D AT and poison-state markers.
+
+Validation boundary
+-------------------
+- Static project, API routing, and AT integration checks can be run without Roblox or Docker.
+- This authoring environment does not contain a Lua 5.1 executable or Docker CLI, so the full Docker build and generated-code Lua syntax/runtime smoke tests could not be executed here. A real Roblox Studio/client test and Render deployment are not claimed as passed.

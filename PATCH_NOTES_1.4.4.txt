@@ -1,0 +1,13 @@
+LuauForge v1.4.4 — Roblox Realtime Performance Profile
+
+- Added MaximumLuauRealtime for latency-sensitive Roblox scripts.
+- Retains identifier mangling, string encryption, constant protection, AntiTamper, and RuntimeShield.
+- Omits VM dispatch so frequently invoked callbacks do not re-enter a VM dispatcher on every call.
+- REST API defaults Roblox/Luau requests to MaximumLuauRealtime.
+- Clients can explicitly request MaximumLuau / MaximumLuauVM for VM-oriented protection.
+- Preserves REST endpoint paths, JSON source/output fields, Dockerfile, render.yaml, and PORT behavior.
+
+FlyGUI host-mock test: 10,000 RenderStepped callback invocations passed.
+Lua 5.3 host-mock timing: 49.28 ms for 10,000 events, compared with 16,091 ms for the VM profile and 24.12 ms for preprocessed native source in the same mock. These are host-side comparative timings, not Roblox Studio benchmarks.
+
+Limitations: MaximumLuauRealtime is not a VM profile and does not use the VM three-stage AT bootstrap. Neither profile guarantees absolute anti-dump or 100% Roblox engine compatibility.

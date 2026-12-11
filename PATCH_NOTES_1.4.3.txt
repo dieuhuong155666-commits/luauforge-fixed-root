@@ -1,0 +1,15 @@
+LuauForge v1.4.3 — Roblox Luau compatibility audit
+
+- Fixed Luau tokenization of optional/union/intersection type markers `?`, `|`, and `&`.
+- Fixed type erasure for annotated varargs and generic type packs.
+- Expanded regression coverage for generic type syntax, type packs, if-expressions, interpolated strings, floor division, `continue`, generalized iteration, metamethods, multiple returns, coroutines, and nested closures/upvalues.
+- Generalized iteration now follows the Luau table sequence-prefix rule, honors the `__call` fallback when a table has both `__iter` and `__call`, and falls back to native Roblox generalized iteration when the metatable is protected.
+- Indexed compound assignments are lowered using temporaries so base and key expressions execute once, in source order, before the RHS.
+- Added a no-op compiler statement handler; the AST handler audit now reports no missing handlers.
+- Fixed Roblox API trampoline matching to avoid rewriting custom object factories or custom `GetService` methods.
+- Corrected VM metadata/documentation: the current backend is AST basic-block virtualization, not a full per-expression custom Luau bytecode VM. The legacy `Full` option remains accepted for REST compatibility.
+- REST endpoints, payload shape, Dockerfile, Render service config, and PORT behavior are retained. API version is 1.4.3.
+
+Validation: 14/14 Luau syntax-extension parser cases; 18/18 existing fixture compile regressions; Roblox API mock FlyGUI runtime; API trampoline runtime; expanded Lua 5.4 Roblox-semantics mock; AST handler audit clean.
+
+Limitations: no Roblox Studio/client, official Luau VM, Docker, or Lua 5.1 executable was available during this build. These tests are host-side and mocked. This archive does not claim 100% Roblox compatibility or an unbypassable AT/dump barrier.

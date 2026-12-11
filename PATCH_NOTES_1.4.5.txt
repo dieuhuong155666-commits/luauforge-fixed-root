@@ -1,0 +1,9 @@
+LuauForge v1.4.5
+
+- Kept MaximumLuau VM + custom three-stage AT as the default Roblox profile.
+- Removed the repeated linear bytecode scan from the jump-table VM dispatch path; dispatch uses per-build encoded bank/key lookup.
+- Moved complete AT probes to a private outer bootstrap helper: mandatory before first payload dispatch, then repeated every 256 VM container entries.
+- Cached obfuscated Roblox API method/property keys once at script bootstrap.
+- Changed REST and CLI defaults from MaximumLuauRealtime to MaximumLuau.
+- Preserved the optional MaximumLuauRealtime preset for explicit requests only.
+- Roblox Studio and Render Docker verification remain outstanding.

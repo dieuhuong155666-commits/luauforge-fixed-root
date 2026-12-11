@@ -1,0 +1,38 @@
+LuauForge v1.4.5-r1 — Render Docker build fix
+
+Fixed the Docker build failure reported by Render:
+
+  src/prometheus/backend/vm_emit.lua:229
+  attempt to index global 'AstKind' (a nil value)
+
+Root cause:
+  vm_emit.lua imported prometheus.ast as Ast but referenced AstKind in
+  installAT() without binding the exported Ast.AstKind table.
+
+Fix:
+  Added `local AstKind = Ast.AstKind` to vm_emit.lua.
+  Added a static regression assertion to verify-v145-hotpath.py.
+  The existing semantic compile test invokes VmEmit.installAT(), so it now
+  also guards this runtime path during Docker build.
+
+The API version endpoint reports `1.4.5-r1` so the deployed image can be
+identified after rollout. No REST routes, request schema, Docker base image,
+Render configuration, API concurrency settings, or VM protection profile
+were intentionally changed.
+
+Validation performed in this environment:
+  - Python API module syntax: PASS
+  - v1.4.5 static verifier: PASS (5,000 dispatch arithmetic simulations)
+  - Luau parser extension regression: PASS (14/14)
+  - AST handler audit: PASS
+  - Luau semantics compile through VM: PASS
+  - Luau semantics runtime mock: PASS
+  - API trampoline semantic mock: PASS
+  - Docker VM smoke test: PASS
+  - Roblox FlyGUI VM mock: PASS
+  - Roblox FlyGUI realtime mock: PASS
+
+The Lua scripts above were run under Lua 5.3 (LuaTeX texlua), because this
+environment did not provide Lua 5.1 or Docker. Render's actual Docker build
+using the Dockerfile's Lua 5.1 package and Roblox Studio runtime still need
+external confirmation.

@@ -1,0 +1,27 @@
+LuauForge v1.5.1 - RealObfuscator technique integration (no engine replacement)
+
+- Retains LuauForge's existing AST basic-block VM, compiler, closure/upvalue
+  machinery, handler functions, four dispatch banks, REST API and Render Docker.
+- Adapts selected RealObfuscator design ideas: shuffled physical handler order,
+  three per-build dispatch-key layouts, two-stage affine key encoding, and
+  per-layout affine bank selection.
+- Existing block IDs remain logical control-flow IDs; physical handler placement
+  and dispatch-key representation are diversified independently.
+- Adds MaximumLuauNoAT. It uses the same existing LuauForge VM and protections
+  (string/constant protection, API trampoline and dispatch diversification)
+  but does not inject the three AT loaders or embed the AT-only seal blob.
+- MaximumLuau remains available with its existing three-stage AT behavior.
+- The REST API defaults Roblox requests to MaximumLuauNoAT; callers may request
+  MaximumLuau explicitly to retain the AT-enabled profile.
+
+No RealObfuscator source or executable is copied into this project. The changes
+are a native LuauForge implementation of selected architectural concepts.
+This does not turn the AST basic-block VM into a per-expression register-bytecode
+VM. Unsupported Luau syntax/semantics must still be rejected rather than silently
+claimed as fully virtualized.
+
+
+Render/large-program follow-up (v1.5.1-r1)
+- Fixed the >256-block decision-tree path: balanced threshold routing now handles adjacent logical IDs and rejects out-of-range positions before dispatch.
+- Added a 320-branch regression that forces 1,000+ VM blocks and executes both MaximumLuauNoAT and MaximumLuau profiles.
+- Kept the existing LuauForge AST VM, REST API, Dockerfile, Render manifest, and both AT/no-AT presets.

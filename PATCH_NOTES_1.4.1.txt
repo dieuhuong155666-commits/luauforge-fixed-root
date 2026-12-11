@@ -1,0 +1,15 @@
+LuauForge v1.4.1 targeted Roblox runtime fix
+
+- Replaced the generated end-of-container `#detectGcCollectVar` sentinel read
+  with the same per-build numeric sentinel already returned by the proxy __len
+  metamethod. This removes one unconditional runtime length operation from
+  the wrapper and addresses the most likely source of the reported
+  "attempt to get length of a number value" error in the supplied output.
+- Kept the REST API, Dockerfile, render.yaml, and project layout unchanged.
+
+Validation boundary:
+- Static source patch verified and the supplied obfuscated output has exactly
+  one matching sentinel site patched.
+- This environment does not contain Roblox Studio/client, so the patched
+  output has NOT been executed in Roblox. This is a targeted fix, not a claim
+  of 100% Luau compatibility or a proof that no other runtime defect remains.

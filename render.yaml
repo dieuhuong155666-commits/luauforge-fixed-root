@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: luauforge-prometheus-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: LUAUFORGE_MAX_BODY
+        value: "4194304"
+      - key: LUAUFORGE_MAX_OUTPUT
+        value: "33554432"
+      - key: LUAUFORGE_JOB_TIMEOUT
+        value: "300"
+      - key: LUAUFORGE_MAX_CONCURRENT
+        value: "2"
+      - key: PYTHONUNBUFFERED
+        value: "1"

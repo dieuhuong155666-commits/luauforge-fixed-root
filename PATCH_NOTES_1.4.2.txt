@@ -1,0 +1,29 @@
+LuauForge v1.4.2 Roblox VM runtime fixes
+
+- VM container exit now emits the exact per-build numeric sentinel that the
+  upvalue proxy's __len metamethod previously returned. This preserves the
+  existing exit-state comparison while avoiding a runtime length operation
+  on the captured proxy value (which Roblox may expose as a number in this
+  generated path).
+- Scope renaming now carries all ancestor local names into descendant scopes
+  and reserves newly generated names for child scopes. This prevents synthetic
+  VM scopes from shadowing captured VM variables when an AST helper omitted a
+  higher-scope reference record.
+- MaximumLuau keeps VM virtualization, encoded opcode dispatch, AT, and string
+  protection, but limits the constant-array wrapper to strings. Numeric VM
+  control constants are not individually wrapped, reducing startup work and
+  generated output size.
+- Added a Roblox API mock fixture for the supplied FlyGUI example. The Docker
+  build runs it after the existing VM smoke test.
+- REST route names and request/response structure are retained. Dockerfile and
+  Render service configuration are retained, with the additional build-time
+  smoke test.
+
+Validation boundary:
+- The FlyGUI obfuscation output passes a local Roblox-API mock: VM bootstrap,
+  GUI creation, ON/OFF toggle, Humanoid.PlatformStand, and RenderStepped
+  velocity update.
+- The local regression harness reports 18 passed / 0 failed / 0 skipped.
+- These tests use an available Lua 5.4 host / mocks, not Roblox Studio or the
+  Roblox client. A real Roblox runtime test and a real Docker/Lua 5.1 build
+  were not available. This release does not claim 100% Roblox Luau conformance.

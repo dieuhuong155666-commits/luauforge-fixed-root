@@ -1,0 +1,25 @@
+LuauForge v1.5.2
+================
+
+- Kept LuauForge as the sole primary compiler and AST basic-block VM.
+- Integrated per-record context tags into the current dispatch key, alias, and
+  four-bank selection. Physical handler order remains shuffled independently.
+- Retained three dispatch-key layouts, decoy handlers, closure/upvalue handling,
+  existing AT-enabled and no-AT presets, and REST/Render interfaces.
+- Optimized lazy string decoding: O(256) affine byte-map construction, removal
+  of runtime random table-removal setup, and linear table.concat reconstruction.
+- Removed the obsolete Netlify site URL from source/configuration/output.
+  Default watermark text is now `LuauForge`.
+- Did not copy or link RealObfuscator GPL source or binaries; only architecture
+  ideas are adapted in original LuauForge code.
+
+Validation notes
+----------------
+The Dockerfile includes Lua 5.1 module, parser, VM, REST, FlyGUI mock,
+large-block, and string-decoder round-trip regressions. In this workspace,
+LuaTeX (Lua 5.3-compatible) was used for local decoder and pipeline checks; a
+real Docker build, Lua 5.1 container run, Render deployment, and Roblox Studio
+run were not performed.
+The Python verifier checks URL removal, dispatch-key invariants and byte-map
+permutation arithmetic. The dedicated decoder test covers all 256 byte values,
+a 33 KB string, and the lazy-cache path.
